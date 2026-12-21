@@ -10,11 +10,23 @@ body {
 
 /* 2. الشريط العلوي */
 .store-header {
+  position:sticky;
+  top:0;
+  z-index:100;
   background-color: #ffffff;
   padding: 20px 0;
   text-align: center;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
+.header-container{
+  margin:0 auto;
+max-width:1200px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+
+
 
 .brand-name {
   margin: 0;
