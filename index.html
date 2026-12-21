@@ -11,12 +11,27 @@
 
   <!-- الشريط العلوي -->
   <header class="store-header">
+        <div class="header-container">
+    <div class="brand-box">
+
     <h1 class="brand-name">Stitch & Style</h1>
     <p class="brand-tagline">منتجات كروشيه يدوية صُنعت بحب</p>
+    <button class="cart-toggle-btn"   id="open-cart-btn"> 
+           السله🛒 <span id="cart-count">0</span>
+    </button>
+    </div></div>
+    
   </header>
 
   <!-- منطقة عرض الـ 3 منتجات -->
   <main class="main-content">
+<div class="filter-buttons">
+<button class="filter-btn active" datafilter="all">الكل</button>
+<button class="filter-btn" datafilter="blankets">بطاطين</button>
+<button class="filter-btn" datafilter="bags"> شنط</button>
+</div>
+
+    
     <div class="products-grid">
 
       <!-- الكارت الأول -->
