@@ -18,12 +18,6 @@ body {
   text-align: center;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
-.header-container{
-  margin:0 auto;
-max-width:1200px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
 
 
 
