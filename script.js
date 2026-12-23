@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', function () {
       productCards.forEach(function (card) {
         const cardCategory = card.getAttribute('data-category');
         if (selectedCategory === 'all' || selectedCategory === cardCategory) {
-          card.style.display = 'block';
+          card.style.display = '';
         } else {
           card.style.display = 'none';
         }
@@ -23,7 +23,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const favIcons = document.querySelectorAll('.fav-icon');
   favIcons.forEach(function (icon) {
-    icon.addEventListener('click', function () {
+    icon.addEventListener('click', function (e) {
+      e.stopPropagation();
       icon.classList.toggle('active');
     });
   });
@@ -39,15 +40,31 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const mySocialPageUrl = 'https://instagram.com';
 
-  openCartBtn.addEventListener('click', () => cartOverlay.classList.add('open'));
-  closeCartBtn.addEventListener('click', () => cartOverlay.classList.remove('open'));
+  if (openCartBtn && cartOverlay) {
+    openCartBtn.addEventListener('click', () => cartOverlay.classList.add('open'));
+  }
+  if (closeCartBtn && cartOverlay) {
+    closeCartBtn.addEventListener('click', () => cartOverlay.classList.remove('open'));
+  }
+
+  function extractPrice(priceEl) {
+    if (!priceEl) return 0;
+    const rawAttr = priceEl.getAttribute('data-price');
+    if (rawAttr !== null && rawAttr.trim() !== '') {
+      return Number(rawAttr) || 0;
+    }
+    const arabicDigits = '٠١٢٣٤٥٦٧٨٩';
+    const normalized = priceEl.textContent.replace(/[٠-٩]/g, d => arabicDigits.indexOf(d));
+    const match = normalized.match(/\d+(\.\d+)?/);
+    return match ? Number(match[0]) : 0;
+  }
 
   const addButtons = document.querySelectorAll('.order-btn');
   addButtons.forEach(function (button) {
     button.addEventListener('click', function () {
       const card = button.closest('.product-card');
-      const name = card.querySelector('h3').textContent;
-      const price = Number(card.querySelector('.price').getAttribute('data-price'));
+      const name = card.querySelector('h3').textContent.trim();
+      const price = extractPrice(card.querySelector('.price'));
 
       cart.push({ name: name, price: price });
       updateCartUI();
@@ -63,7 +80,9 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   function updateCartUI() {
-    cartCountEl.textContent = cart.length;
+    if (cartCountEl) cartCountEl.textContent = cart.length;
+    if (!cartItemsList || !cartTotalEl) return;
+
     cartItemsList.innerHTML = '';
 
     if (cart.length === 0) {
@@ -96,28 +115,30 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  checkoutBtn.addEventListener('click', function () {
-    if (cart.length === 0) {
-      alert('السلة فارغة! أضيفي منتج واحد على الأقل أولاً.');
-      return;
-    }
+  if (checkoutBtn) {
+    checkoutBtn.addEventListener('click', function () {
+      if (cart.length === 0) {
+        alert('السلة فارغة! أضيفي منتج واحد على الأقل أولاً.');
+        return;
+      }
 
-    let orderSummary = 'أهلاً متجر Stitch & Style، حابب أطلب المنتجات دي:\n';
-    let total = 0;
+      let orderSummary = 'أهلاً متجر Stitch & Style، حابب أطلب المنتجات دي:\n';
+      let total = 0;
 
-    cart.forEach(function (item, i) {
-      orderSummary += `${i + 1}- ${item.name} (${item.price} ج.م)\n`;
-      total += item.price;
+      cart.forEach(function (item, i) {
+        orderSummary += `${i + 1}- ${item.name} (${item.price} ج.م)\n`;
+        total += item.price;
+      });
+
+      orderSummary += `\nالإجمالي: ${total} ج.م`;
+
+      navigator.clipboard.writeText(orderSummary).then(function () {
+        alert('تم نسخ فاتورة طلبك بالكامل! ❤️\nسيتم تحويلك الآن لصفحتنا، اعمل لصق (Paste) في الرسائل لإرسال الطلب.');
+        window.open(mySocialPageUrl, '_blank');
+      }).catch(function () {
+        window.open(mySocialPageUrl, '_blank');
+      });
     });
-
-    orderSummary += `\nالإجمالي: ${total} ج.م`;
-
-    navigator.clipboard.writeText(orderSummary).then(function () {
-      alert('تم نسخ فاتورة طلبك بالكامل! ❤️\nسيتم تحويلك الآن لصفحتنا، اعمل لصق (Paste) في الرسائل لإرسال الطلب.');
-      window.openhttps://www.instagram.com/samarsamir2026?fbclid=IwY2xjawWY7yRleHRuA2FlbQIxMABwZG9mBWJyaWQRMWVIWjMzcE9CWExma0ZjbjNzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfF5IhB8uV_8BCzlWUCcu8k4Yo9KaN-Re8rBM3yOdxsbRcl-DJyI84ujGeTB8_aem_AKaazcao7iO7tRksE4I3Kg, '_blank');
-    }).catch(function () {
-      window.open(https://www.instagram.com/samarsamir2026?fbclid=IwY2xjawWY7yRleHRuA2FlbQIxMABwZG9mBWJyaWQRMWVIWjMzcE9CWExma0ZjbjNzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfF5IhB8uV_8BCzlWUCcu8k4Yo9KaN-Re8rBM3yOdxsbRcl-DJyI84ujGeTB8_aem_AKaazcao7iO7tRksE4I3Kg, '_blank');
-    });
-  });
+  }
 
 });
