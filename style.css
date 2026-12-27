@@ -1,4 +1,3 @@
-/* 1. تنسيق الصفحة العامة */
 body {
   font-family: Arial, sans-serif;
   background-color: #f4f4f9;
@@ -8,44 +7,88 @@ body {
   min-height: 100vh;
 }
 
-/* 2. الشريط العلوي */
 .store-header {
-  position:sticky;
-  top:0;
-  z-index:100;
   background-color: #ffffff;
-  padding: 20px 0;
-  text-align: center;
+  padding: 16px 20px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
-
-
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
 
 .brand-name {
   margin: 0;
-  font-size: 28px;
+  font-size: 26px;
   color: #e63946;
   letter-spacing: 1.5px;
   font-family: 'Georgia', serif;
 }
 
 .brand-tagline {
-  margin: 6px 0 0;
-  font-size: 14px;
+  margin: 4px 0 0;
+  font-size: 13px;
   color: #777777;
 }
 
-/* 3. منطقة المحتوى الرئيسي */
+.cart-toggle-btn {
+  background-color: #fff0f3;
+  color: #e63946;
+  border: 2px solid #e63946;
+  padding: 10px 18px;
+  border-radius: 25px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cart-toggle-btn:hover {
+  background-color: #e63946;
+  color: #ffffff;
+}
+
 .main-content {
   flex: 1;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  padding: 40px 20px;
+  padding: 30px 20px;
 }
 
-/* 4. شبكة رص الـ 3 منتجات جنب بعض */
+.filter-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.filter-btn {
+  background-color: #ffffff;
+  color: #333333;
+  border: 2px solid #e63946;
+  padding: 8px 20px;
+  border-radius: 25px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background-color: #e63946;
+  color: #ffffff;
+}
+
 .products-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -54,7 +97,6 @@ body {
   max-width: 1200px;
 }
 
-/* 5. الكارت الواحد */
 .product-card {
   width: 100%;
   background-color: #ffffff;
@@ -68,17 +110,22 @@ body {
   transform: translateY(-6px);
 }
 
-/* 6. حاوية الصورة والأيقونة */
 .image-container {
   position: relative;
   width: 100%;
   height: 220px;
+  overflow: hidden;
 }
 
 .product-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-img {
+  transform: scale(1.08);
 }
 
 .fav-icon {
@@ -86,24 +133,26 @@ body {
   top: 12px;
   left: 12px;
   background-color: #ffffff;
-  padding: 8px;
+  color: #999999;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  width: 20px;
-  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
   cursor: pointer;
-  z-index: 10; /* لضمان إن الأيقونة فوق الصورة وقابلة للضغط دائماً */
+  z-index: 10;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
-/* شكل أيقونة القلب عند إضافتها للمفضلة */
 .fav-icon.active {
   background-color: #e63946;
-  border: 2px solid #e63946;
-  transform: scale(1.2);
+  color: #ffffff;
+  transform: scale(1.15);
 }
 
-/* 7. النصوص جوه الكارت */
 .product-info {
   padding: 16px;
 }
@@ -121,7 +170,6 @@ body {
   line-height: 1.5;
 }
 
-/* 8. السعر والزرار */
 .card-footer {
   display: flex;
   justify-content: space-between;
@@ -141,6 +189,7 @@ body {
   padding: 10px 18px;
   border-radius: 8px;
   font-size: 14px;
+  font-weight: bold;
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
@@ -149,7 +198,119 @@ body {
   background-color: #c1121f;
 }
 
-/* 9. الشريط السفلي */
+.cart-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 200;
+  justify-content: flex-end;
+}
+
+.cart-overlay.open {
+  display: flex;
+}
+
+.cart-modal {
+  background-color: #ffffff;
+  width: 340px;
+  max-width: 90%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  box-sizing: border-box;
+  box-shadow: -4px 0 15px rgba(0, 0, 0, 0.15);
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eeeeee;
+  padding-bottom: 12px;
+}
+
+.cart-header h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #333333;
+}
+
+.close-cart-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #666666;
+}
+
+.cart-items-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 14px;
+}
+
+.remove-item-btn {
+  background-color: #ffe5ec;
+  color: #e63946;
+  border: none;
+  border-radius: 5px;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.empty-msg {
+  text-align: center;
+  color: #888888;
+  margin-top: 40px;
+}
+
+.cart-footer {
+  border-top: 1px solid #eeeeee;
+  padding-top: 16px;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 16px;
+  color: #333333;
+}
+
+.checkout-btn {
+  width: 100%;
+  background-color: #e63946;
+  color: #ffffff;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.checkout-btn:hover {
+  background-color: #c1121f;
+}
+
 .store-footer {
   background-color: #ffffff;
   text-align: center;
@@ -164,9 +325,8 @@ body {
   font-weight: bold;
 }
 
-/* 10. تجاوب الموقع مع شاشات الموبايل والتابلت */
 @media (max-width: 768px) {
   .products-grid {
-    grid-template-columns: 1fr; /* عمود واحد تحت بعض على الموبايل */
+    grid-template-columns: 1fr;
   }
 }
