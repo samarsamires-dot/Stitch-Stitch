@@ -3,137 +3,103 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stitch & Style | متجر الكروشيه</title>
-  <!-- ربط ملف الـ CSS -->
+  <title>Stitch &amp; Style</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- الشريط العلوي -->
   <header class="store-header">
-        <div class="header-container">
-    <div class="brand-box">
-
-    <h1 class="brand-name">Stitch & Style</h1>
-    <p class="brand-tagline">منتجات كروشيه يدوية صُنعت بحب</p>
-    <button class="cart-toggle-btn"   id="open-cart-btn"> 
-           السله🛒 <span id="cart-count">0</span>
-    </button>
-    </div></div>
-    
+    <div class="header-container">
+      <div>
+        <h1 class="brand-name">Stitch &amp; Style</h1>
+        <p class="brand-tagline">قطع كروشيه يدوية بكل حب</p>
+      </div>
+      <button id="open-cart-btn" class="cart-toggle-btn" type="button">
+        السلة (<span id="cart-count">0</span>)
+      </button>
+    </div>
   </header>
 
-  <!-- منطقة عرض الـ 3 منتجات -->
   <main class="main-content">
-<div class="filter-buttons">
-<button class="filter-btn active" datafilter="all">الكل</button>
-<button class="filter-btn" datafilter="blankets">بطاطين</button>
-<button class="filter-btn" datafilter="bags"> شنط</button>
-</div>
-
-    
-    <div class="products-grid">
-
-      <!-- الكارت الأول -->
-      <div class="product-card"  data-category="blankets">
-        <div class="image-container">
-          <img src="gerany square.png" alt="بطانيةكروشيه ابيض في احمر بمربعات الجراني  " class="product-img">
-          <img src="touch.png" alt="مفضلة" class="fav-icon">
-        </div>
-        <div class="product-info">
-          <h3>بطانيةكروشيه ابيض في احمر</h3>
-          <p>مصنوع يدوياً من خيوط Alize و Himalaya Anti-pilling
-          مقاس كبير</p>
-          <div class="card-footer">
-            <span class="price  data-price="1200">1200ج.م</span>
-            <button class="order-btn">اضف للسلة </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- الكارت الثاني -->
-      <div class="product-card"  data-category="blankets">
-        <div class="image-container">
-          <img src="crochet blanket.png" alt="بطانية كروشيه" class="product-img">
-          <img src="touch.png" alt="مفضلة" class="fav-icon">
-        </div>
-        <div class="product-info">
-          <h3>بطانية كروشيه سادة ناعمة</h3>
-          <p>مقاس كبير مناسبة للشتاء، متوفرة بألوان متعددة</p>
-          <div class="card-footer">
-            <span class="price"  data-price="1200">1200 ج.م</span>
-            <button class="order-btn"> اضف للسلة</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- الكارت الثالث -->
-      <div class="product-card"   data-category="bags">
-        <div class="image-container">
-          <img src="crochet bag.png" alt="شنطة كروشيه" class="product-img">
-          <img src="touch.png" alt="مفضلة" class="fav-icon">
-        </div>
-        <div class="product-info">
-          <h3>شنطة كروشيه عصرية</h3>
-          <p>خيط مكرمية قطن متين مع فريم سحري  </p>
-          <div class="card-footer">
-            <span class="price"  data-price="500">500 ج.م</span>
-            <button class="order-btn"> اضف للسلة</button>
-          </div>
-        </div>
-      </div>
-
+    <div class="filter-buttons">
+      <button class="filter-btn active" type="button" data-filter="all">الكل</button>
+      <button class="filter-btn" type="button" data-filter="blankets">بطانيات</button>
+      <button class="filter-btn" type="button" data-filter="bags">شنط</button>
     </div>
+
+    <section class="products-grid">
+      <article class="product-card" data-category="blankets">
+        <div class="image-container">
+          <img src="images/blanket1.jpg" alt="بطانية كروشيه أبيض في أحمر" class="product-img">
+          <span class="fav-icon" role="button" aria-label="إضافة للمفضلة">❤</span>
+        </div>
+        <div class="product-info">
+          <h3>بطانية كروشيه أبيض في أحمر</h3>
+          <p>بطانية كروشيه يدوية ناعمة ودافئة بخيوط عالية الجودة.</p>
+          <div class="card-footer">
+            <span class="price" data-price="1200">1200 ج.م</span>
+            <button class="order-btn" type="button">أضف للسلة +</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="bags">
+        <div class="image-container">
+          <img src="images/bag1.jpg" alt="شنطة كروشيه يدوية" class="product-img">
+          <span class="fav-icon" role="button" aria-label="إضافة للمفضلة">❤</span>
+        </div>
+        <div class="product-info">
+          <h3>شنطة كروشيه يدوية</h3>
+          <p>شنطة عملية أنيقة مناسبة للاستخدام اليومي والخروجات.</p>
+          <div class="card-footer">
+            <span class="price" data-price="400">400 ج.م</span>
+            <button class="order-btn" type="button">أضف للسلة +</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card" data-category="blankets">
+        <div class="image-container">
+          <img src="images/blanket2.jpg" alt="بطانية كروشيه جراني" class="product-img">
+          <span class="fav-icon" role="button" aria-label="إضافة للمفضلة">❤</span>
+        </div>
+        <div class="product-info">
+          <h3>بطانية كروشيه جراني</h3>
+          <p>تصميم مربعات جراني كلاسيكي بألوان متناسقة.</p>
+          <div class="card-footer">
+            <span class="price" data-price="850">850 ج.م</span>
+            <button class="order-btn" type="button">أضف للسلة +</button>
+          </div>
+        </div>
+      </article>
+    </section>
   </main>
 
+  <div id="cart-overlay" class="cart-overlay">
+    <aside class="cart-modal">
+      <div class="cart-header">
+        <h2>سلة المشتريات</h2>
+        <button id="close-cart-btn" class="close-cart-btn" type="button" aria-label="إغلاق السلة">✖</button>
+      </div>
 
-  
+      <ul id="cart-items-list" class="cart-items-list">
+        <li class="empty-msg">السلة فارغة حالياً.. اختاري قطعة تعجبك!</li>
+      </ul>
 
-<div class="cart-overlay"   id="cart-overlay">
-<div class="cart-modal>
- <div  class="cart-header>
-<h2>  🧶 سلة مشترياتك</h2>
-<button  class="close-cart-btn"  id="close-cart-btn"> ❌</button>
-  <ul class="cart-item-list"   id="cart-item-list" >
-
-<l class="empty-msg">السله فارغة حاليا اختاري قطعة تعجبك !</l>
-    
-  </ul>
-<div class="cart-footer>
-  <div class="total-row">
-<span>الاجمالي :</span>
-  <span id="cart-total">0 ج.م  </span>
-</div>
-
-  <button class="checkout-btn"  id="checkout-btn">اتمام الطلب عبر صفحتنا</button>
+      <div class="cart-footer">
+        <div class="total-row">
+          <span>الإجمالي:</span>
+          <span id="cart-total">0 ج.م</span>
+        </div>
+        <button id="checkout-btn" class="checkout-btn" type="button">إتمام الطلب ونسخ الفاتورة</button>
+      </div>
+    </aside>
   </div>
 
-
-
-  
-  
- </div>
-  
-  
-  </div>
-
-
-
-  
-</div>
-
-
-  
-  <!-- الشريط السفلي -->
   <footer class="store-footer">
-    <p>جميع الحقوق محفوظة &copy; 2026 - متجر <span>Stitch & Style</span></p>
-    <p>يمكنك الان متابعتنا علي صفحة انستجرام 
-      <a href="https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.instagram.com%2Fsamarsamir2026%3Figsh%3DMXF4eWo0ZzByM3dhZw%253D%253D%26fbclid%3DIwZXh0bgNhZW0CMTAAcGRvZgVicmlkETFuT25laFI1bTF5TFZadlpVc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABH3frZBkfQywMrK4IvQzr9TxpQTjmiU3odvZtreDyVlXB_zPjgXSKyfaWNhWN_aem_rXU3pqAJypDBYc8AtcNKXg&h=AUCxxy0o87XyXVo7BeUoh2p3ueqJMPkSzXf5upUHoLPWQ-gh_BX4X74J_3txCkDoG_lCc9Ic-PbgEscZCZFD_kIQmrwPebNTjjEGuNI90xLwbjJ1VuK9Pi9TdOz-GpSU5uX3"  target="-blank" style="color":#e63946 ;  font-weight:"bold">"instgram"</a>
-   
-    </p>
+    جميع الحقوق محفوظة لمتجر <span>Stitch &amp; Style</span>
   </footer>
 
-  <!-- ربط ملف الـ JavaScript في آخر الصفحة -->
   <script src="script.js"></script>
 </body>
 </html>
