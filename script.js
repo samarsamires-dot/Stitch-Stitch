@@ -134,9 +134,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
       navigator.clipboard.writeText(orderSummary).then(function () {
         alert('تم نسخ فاتورة طلبك بالكامل! ❤️\nسيتم تحويلك الآن لصفحتنا، اعمل لصق (Paste) في الرسائل لإرسال الطلب.');
-        window.open(mySocialPageUrl, '_blank');
+        window.open(https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.instagram.com%2Fsamarsamir2026%3Ffbclid%3DIwZXh0bgNhZW0CMTAAcGRvZgVicmlkETFHalY1ZVlTS1IyYXQ0YUxac3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHzSk7BGVeX6zDcQAsEZKCcLI6M6VizWIY8vHVID2CHiwyef1XEGUU1Ep5aVu_aem_N2K-zOetNjZJmaxMNw8xVw&h=AUC4_01ndFcnESNDFganYSR4IzDLd3_7qLaOdUV84KC8Jat-YSTAcDdyZDYFOo6L9SVTzTSUHGKAbnV5AbEIFfYA8jcasbWOHeNJkLxLdofz4qySMjp7Cou3qlbZbaRF8W7E, '_blank');
       }).catch(function () {
-        window.open(mySocialPageUrl, '_blank');
+        window.open(https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.instagram.com%2Fsamarsamir2026%3Ffbclid%3DIwZXh0bgNhZW0CMTAAcGRvZgVicmlkETFHalY1ZVlTS1IyYXQ0YUxac3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHzSk7BGVeX6zDcQAsEZKCcLI6M6VizWIY8vHVID2CHiwyef1XEGUU1Ep5aVu_aem_N2K-zOetNjZJmaxMNw8xVw&h=AUC4_01ndFcnESNDFganYSR4IzDLd3_7qLaOdUV84KC8Jat-YSTAcDdyZDYFOo6L9SVTzTSUHGKAbnV5AbEIFfYA8jcasbWOHeNJkLxLdofz4qySMjp7Cou3qlbZbaRF8W7E '_blank');
       });
     });
   }
